@@ -1,1 +1,19 @@
+word1 = 0x995D
+word2 = 0x716B
+total = word1 + word2
 
+if total > 65535:
+    total = (total & 65535) + (total >> 16)
+
+checksum = (~total) & 65535
+
+print("Word 1:", hex(word1))
+print("Word 2:", hex(word2))
+print("Final Sum:", hex(total))
+print("Checksum:", hex(checksum))
+verify = total + checksum
+
+if verify == 65535:
+    print("Verification: SUCCESS")
+else:
+    print("Verification: FAILED")
